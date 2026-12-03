@@ -1471,78 +1471,7 @@ body:not(.account-locked) #v-account .account-count-card{padding:15px 18px}
 #v-account .account-count-card strong{font-size:1.15rem;font-variant-numeric:tabular-nums}
 #v-account .account-logout-bottom{display:block;width:100%;margin:18px 0 6px;min-height:50px;border-radius:14px}
 
-/* iOS-inspired glass navigation. Five equal slots keep the lens aligned
-   through viewport changes without measuring or repainting on scroll. */
-body:not(.account-locked) nav.glass-nav{
-  --glass-index:0;--glass-pad:6px;
-  --glass-fill:rgba(255,255,255,.70);
-  --glass-edge:rgba(255,255,255,.82);
-  --lens-fill:rgba(255,255,255,.57);
-  --lens-shine:rgba(255,255,255,.92);
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
-  isolation:isolate;overflow:visible;
-  padding:var(--glass-pad);
-  border-radius:32px;
-  bottom:calc(9px + env(safe-area-inset-bottom,0px));
-  background:var(--glass-fill);
-  border:1px solid var(--glass-edge);
-  box-shadow:0 13px 36px rgba(16,32,56,.20),0 3px 9px rgba(16,32,56,.08),inset 0 1px 1px rgba(255,255,255,.72);
-  -webkit-backdrop-filter:blur(25px) saturate(165%);
-  backdrop-filter:blur(25px) saturate(165%);
-}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) body:not(.account-locked) nav.glass-nav{
-    --glass-fill:rgba(24,35,48,.72);--glass-edge:rgba(205,228,255,.20);
-    --lens-fill:rgba(180,210,241,.16);--lens-shine:rgba(230,245,255,.37);
-  }
-}
-:root[data-theme="dark"] body:not(.account-locked) nav.glass-nav{
-  --glass-fill:rgba(24,35,48,.72);--glass-edge:rgba(205,228,255,.20);
-  --lens-fill:rgba(180,210,241,.16);--lens-shine:rgba(230,245,255,.37);
-}
-body:not(.account-locked) nav.glass-nav .glass-selection{
-  position:absolute;z-index:-1;pointer-events:none;
-  top:var(--glass-pad);bottom:var(--glass-pad);left:var(--glass-pad);
-  width:calc((100% - 2 * var(--glass-pad)) / 5);
-  transform:translateX(calc(var(--glass-index) * 100%));
-  border-radius:26px;
-  background:linear-gradient(155deg,var(--lens-shine),var(--lens-fill) 42%,var(--lens-fill) 77%,color-mix(in srgb,var(--accent) 12%,var(--lens-fill)));
-  border:1px solid var(--glass-edge);
-  box-shadow:inset 0 1px 2px var(--lens-shine),inset 0 -2px 5px rgba(83,126,166,.12),0 3px 11px rgba(18,44,69,.13);
-  transition:transform .48s cubic-bezier(.22,.82,.25,1.10);
-}
-body:not(.account-locked) nav.glass-nav button{
-  position:relative;z-index:1;min-width:0;max-width:none;
-  min-height:56px;padding:5px 1px;gap:3px;
-  justify-content:center;align-items:center;
-  background:transparent;border:0;box-shadow:none;border-radius:25px;
-  color:var(--mute);font-size:clamp(.59rem,2.45vw,.73rem);
-  line-height:1.3;font-weight:550;
-  transition:color .22s ease,transform .16s ease;
-}
-body:not(.account-locked) nav.glass-nav button.on{
-  background:transparent;box-shadow:none;color:var(--accent);font-weight:750;
-}
-body:not(.account-locked) nav.glass-nav button .ic{display:block;line-height:0}
-body:not(.account-locked) nav.glass-nav button span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-body:not(.account-locked) nav.glass-nav button svg{width:24px;height:24px}
-body:not(.account-locked) nav.glass-nav button:focus-visible{outline-offset:-2px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  body:not(.account-locked) nav.glass-nav{background:var(--card)}
-}
-@media(max-width:420px){
-  body:not(.account-locked) nav.glass-nav{--glass-pad:5px;border-radius:30px}
-  body:not(.account-locked) nav.glass-nav button{min-height:53px}
-  body:not(.account-locked) nav.glass-nav button svg{width:22px;height:22px}
-}
-@media(prefers-reduced-motion:reduce){
-  body:not(.account-locked) nav.glass-nav .glass-selection,
-  body:not(.account-locked) nav.glass-nav button{transition:none!important;animation:none!important}
-  body:not(.account-locked) nav.glass-nav button:active{transform:none}
-}
-
-/* v42: moving aurora, glass dashboard and colour-coded service journal.
-   Only the signed-in application is restyled. */
+/* Colour-coded service journal and vehicle controls. */
 body:not(.account-locked){
   isolation:isolate;min-height:100vh;
   --car-aurora-blue:rgba(91,154,244,.37);
@@ -1568,13 +1497,6 @@ body:not(.account-locked){
  --car-stat-cost:#203c39;--car-stat-cost-ink:#99e3c9;--car-stat-visits:#283b61;--car-stat-visits-ink:#b6caff;
  --car-note-sheen:rgba(255,255,255,.10);
 }
-.car-ambient{display:none}
-body:not(.account-locked) .car-ambient{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.car-ambient::before,.car-ambient::after{content:"";position:absolute;inset:-22%;pointer-events:none;transform-origin:center}
-.car-ambient::before{background:radial-gradient(ellipse at 70% 22%,var(--car-aurora-blue),transparent 43%),radial-gradient(ellipse at 23% 72%,var(--car-aurora-violet),transparent 43%);animation:car-aurora-drift 15s ease-in-out infinite alternate}
-.car-ambient::after{background:radial-gradient(ellipse at 75% 73%,var(--car-aurora-mint),transparent 45%),radial-gradient(ellipse at 21% 29%,var(--car-aurora-violet),transparent 36%);animation:car-aurora-wave 21s ease-in-out infinite alternate}
-@keyframes car-aurora-drift{0%{transform:translate3d(-13%,-8%,0) scale(1.02);opacity:.8}50%{transform:translate3d(4%,12%,0) scale(1.13);opacity:1}100%{transform:translate3d(14%,-6%,0) scale(1.06);opacity:.9}}
-@keyframes car-aurora-wave{0%{transform:translate3d(12%,8%,0) scale(1.07);opacity:.8}50%{transform:translate3d(-12%,-10%,0) scale(1.17);opacity:1}100%{transform:translate3d(5%,-12%,0) scale(1.06);opacity:.85}}
 body:not(.account-locked) .home-header{
  padding:19px 20px;align-items:flex-start;border-radius:26px;
  background:var(--car-hero-glass);border:1px solid var(--car-hero-edge);
@@ -1626,18 +1548,13 @@ body:not(.account-locked) :is(#v-form,#v-import) :is(.entry-kind,.tire-fields,.i
 body:not(.account-locked) :is(#v-form,#v-import) button.main{border-radius:16px;box-shadow:0 6px 20px var(--lux-halo)}
 body:not(.account-locked) .ai-hello{border-radius:24px}
 body:not(.account-locked) .ai-composer{border-radius:23px}
-body:not(.account-locked) nav.glass-nav{--glass-pad:6px;border-radius:30px}
-body:not(.account-locked) nav.glass-nav .glass-selection{border-radius:24px;transition:transform .48s cubic-bezier(.22,.85,.25,1.12)}
 @media(max-width:420px){
  body:not(.account-locked) .home-header{padding:15px 14px;gap:8px;border-radius:23px;flex-wrap:wrap}
  body:not(.account-locked) .next{padding:17px 15px;border-radius:23px}
  body:not(.account-locked) .overview-card{padding:14px 12px;border-radius:19px}
  body:not(.account-locked) .history-card{padding:14px 13px;border-radius:19px}
- body:not(.account-locked) nav.glass-nav{--glass-pad:5px}
 }
 @media(prefers-reduced-motion:reduce){
- .car-ambient::before,.car-ambient::after{animation:none;transform:none;opacity:.82}
- body:not(.account-locked) nav.glass-nav .glass-selection{transition:none!important}
 }
 
 /* Garage: a compact floating vehicle, subtle service-state glow and playful details. */
@@ -1697,3 +1614,258 @@ body:not(.account-locked) .garage-hero[data-photo="rect"] img{animation:none;fil
 #garageOutlineOpen{margin:6px 0;min-height:44px}
 #garageOutlineOpen[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){body:not(.account-locked) .garage-hero img{animation:none}}
+
+/* Garage dashboard and shared application surfaces. */
+body:not(.account-locked) {
+  --bg:#edf1ed;
+  --card:#fcfdfb;
+  --ink:#14261f;
+  --mute:#50665c;
+  --line:#d5e0d9;
+  --accent:#176044;
+  --accent-ink:#fff;
+  --soft:#e1eee6;
+  --lux-cyan:#46a984;
+  --lux-violet:#7c6bb1;
+  --lux-halo:#195b3b12;
+  --car-hero-glass:var(--card);
+  --car-hero-edge:var(--line);
+  --car-stat-cost:#e1eee6;
+  --car-stat-cost-ink:#256448;
+  --car-stat-visits:#e8ecf1;
+  --car-stat-visits-ink:#465c77;
+  --shadow:0 2px 6px #19372908;
+  background:var(--bg);
+}
+:root[data-theme="dark"] body:not(.account-locked) {
+  --bg:#101915;
+  --card:#18241f;
+  --ink:#edf5ee;
+  --mute:#a9bdb0;
+  --line:#304139;
+  --accent:#b0f0c4;
+  --accent-ink:#162c20;
+  --soft:#263b30;
+  --lux-cyan:#86dcb6;
+  --lux-violet:#b9a2ee;
+  --lux-halo:#6bc39614;
+  --car-stat-cost:#284339;
+  --car-stat-cost-ink:#b6eccd;
+  --car-stat-visits:#2b3846;
+  --car-stat-visits-ink:#cbdbf3;
+  --shadow:0 2px 6px #0002;
+  background:var(--bg);
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) body:not(.account-locked) {
+    --bg:#101915;
+    --card:#18241f;
+    --ink:#edf5ee;
+    --mute:#a9bdb0;
+    --line:#304139;
+    --accent:#b0f0c4;
+    --accent-ink:#162c20;
+    --soft:#263b30;
+    --lux-cyan:#86dcb6;
+    --lux-violet:#b9a2ee;
+    --lux-halo:#6bc39614;
+    --car-stat-cost:#284339;
+    --car-stat-cost-ink:#b6eccd;
+    --car-stat-visits:#2b3846;
+    --car-stat-visits-ink:#cbdbf3;
+    --shadow:0 2px 6px #0002;
+    background:var(--bg);
+  }
+}
+body:not(.account-locked) main {
+  max-width:790px;
+  padding:max(15px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px))
+    calc(98px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+}
+body:not(.account-locked) #v-list.on {display:grid;gap:14px;min-width:0}
+.dashboard-top {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.dashboard-name {display:flex;align-items:center;gap:9px;font-weight:800;line-height:1.2}
+.dashboard-name img,.nav-brand img {border-radius:10px}
+.dashboard-name-desktop,.nav-brand {display:none}
+body:not(.account-locked) #syncst {
+  display:flex;align-items:center;gap:6px;margin:0;
+  text-align:right;line-height:1.25;color:var(--mute);font-size:.72rem;
+}
+body:not(.account-locked) #syncst:not(:empty)::before {
+  content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--accent);
+}
+body:not(.account-locked) #syncst.err {color:var(--danger)}
+body:not(.account-locked) #syncst.err::before {background:var(--danger)}
+body:not(.account-locked) .home-header {
+  position:relative;isolation:isolate;overflow:hidden;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+  min-height:184px;margin:0;padding:clamp(17px,3vw,34px);gap:10px;
+  border:1px solid #2f473c;border-radius:22px;
+  background:radial-gradient(ellipse at 75% 85%,#39554a,transparent 58%),linear-gradient(112deg,#14251f,#20382e);
+  box-shadow:0 9px 24px #172e231c;
+}
+.home-header::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(117deg,transparent 0 22px,#c6f0d115 23px 24px,transparent 25px 48px);
+  mask-image:linear-gradient(90deg,transparent 28%,#000);
+}
+body:not(.account-locked) .home-vehicle-heading h1 {
+  font-size:clamp(1.48rem,5.7vw,3.8rem);line-height:1.05;font-weight:790;
+  letter-spacing:-.047em;color:#f5fbf4;text-wrap:pretty;
+}
+body:not(.account-locked) .home-header p {color:#b9cbbf;line-height:1.45;margin:8px 0 0}
+.home-header .vehicle-eyebrow {color:#aedfc0;font-size:.62rem;letter-spacing:.11em}
+.home-header .vehicle-eyebrow>span {background:#9df2b9;box-shadow:none;width:6px;height:6px}
+body:not(.account-locked) .home-vehicle-edit,
+body:not(.account-locked) .home-header .install-trigger {
+  color:#e4f4e8;background:#d4fce312;border-color:#defbe53b;border-radius:10px;font-size:.75rem;
+}
+body:not(.account-locked) .home-vehicle-edit:hover {border-color:#9df2b9}
+.home-vehicle-edit svg,.home-vehicle-edit span:last-child {color:#abdfbc}
+#aiVehicleSummary {overflow-wrap:anywhere}
+body:not(.account-locked) .garage-hero {height:clamp(114px,24vw,245px);border-radius:15px}
+body:not(.account-locked) .garage-hero img {animation:none;filter:drop-shadow(0 13px 10px #06120d88)}
+.garage-hero::after {display:none}
+.garage-hero .garage-glow {opacity:.55}
+.garage-hero[data-state="unknown"] .garage-glow {background:radial-gradient(ellipse,#89c5a363,transparent 70%)}
+.garage-pencil {
+  width:29px;height:29px;right:3px;bottom:3px;border-radius:9px;
+  border-color:#defbe53b;background:#223a30;color:#e4f4e8;box-shadow:none;
+}
+.garage-pencil svg {width:15px;height:15px}
+body:not(.account-locked) .overview-grid {gap:10px;margin:0}
+body:not(.account-locked) .overview-card {
+  min-height:105px;border:1px solid var(--line);border-radius:16px;
+  display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-areas:"glyph label" "glyph value" "glyph sub";
+  column-gap:10px;align-content:center;align-items:center;padding:12px;background:var(--card);box-shadow:var(--shadow);
+}
+body:not(.account-locked) .overview-card::before {display:none}
+body:not(.account-locked) .overview-glyph {
+  grid-area:glyph;align-self:start;margin:1px 0 0;width:34px;height:34px;border-radius:10px;
+}
+.overview-cost .overview-glyph {background:var(--car-stat-cost)}
+.overview-visits .overview-glyph {background:var(--car-stat-visits)}
+.overview-label {grid-area:label}
+body:not(.account-locked) .overview-card strong {grid-area:value;margin:2px 0;font-size:clamp(1.23rem,3.5vw,1.83rem);letter-spacing:-.025em}
+.overview-card small {grid-area:sub}
+.dashboard-service,.dashboard-history,.dashboard-tools {min-width:0}
+.dashboard-links {display:flex;flex-wrap:wrap;gap:6px 16px}
+.dashboard-links a {
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  color:var(--accent);font-size:.77rem;font-weight:720;text-underline-offset:3px;
+}
+.dashboard-links a span {text-decoration:none}
+#historyHeading,#vehicleToolsHeading {scroll-margin-top:16px}
+body:not(.account-locked) .next {
+  border-radius:17px;border-color:var(--line);padding:16px;background:var(--card);box-shadow:var(--shadow);
+}
+body:not(.account-locked) .next::before {display:none}
+body:not(.account-locked) .next .service-next-km {font-size:clamp(1.8rem,5vw,2.4rem);letter-spacing:-.04em}
+body:not(.account-locked) .next .service-forecast {border:1px solid var(--line);border-radius:10px;padding:9px}
+body:not(.account-locked) .next .service-forecast-current {background:var(--soft)}
+.next .service-progress i::after {display:none}
+#dueSummary {margin:0}
+#dueSummary:empty {display:none}
+body:not(.account-locked) .due-chip {border-radius:13px;background:var(--card);box-shadow:none}
+body:not(.account-locked) .history-title {
+  display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 11px;
+}
+body:not(.account-locked) .history-title h2,.dashboard-tools h2 {
+  margin:0;font-size:clamp(1.04rem,3.8vw,1.38rem);font-weight:780;line-height:1.2;letter-spacing:-.018em;
+}
+.history-add {
+  display:inline-flex;align-items:center;gap:5px;flex:none;min-height:42px;padding:7px 12px;
+  border-color:var(--accent);border-radius:10px;background:var(--accent);color:var(--accent-ink);
+  font-size:.78rem;font-weight:750;
+}
+.history-search {position:relative}
+.history-search>svg {position:absolute;z-index:1;left:13px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+body:not(.account-locked) #q {padding-left:40px;border-radius:11px;background:var(--card);font-size:.9rem}
+body:not(.account-locked) .filters {padding-block:8px 4px;flex-wrap:wrap;gap:6px}
+body:not(.account-locked) .filters button {min-height:39px;padding:7px 10px;font-size:.74rem;border-radius:8px;background:var(--card)}
+body:not(.account-locked) .filters button.selected {background:var(--soft);border-color:var(--accent);color:var(--accent);box-shadow:none}
+body:not(.account-locked) .history-card {border-radius:14px;border-left-width:3px;box-shadow:var(--shadow)}
+body:not(.account-locked) .history-card .total {border-radius:9px}
+body:not(.account-locked) .history-card .actions button {border-radius:9px}
+#v-list #list>.empty {border:1px dashed var(--line);border-radius:14px;background:var(--card)}
+.dashboard-tools h2 {margin-bottom:12px}
+body:not(.account-locked) .dashboard-tools .extra-panel {border-radius:13px;margin-bottom:8px}
+body:not(.account-locked) .dashboard-tools .extra-panel summary {min-height:51px;font-size:.86rem}
+body:not(.account-locked) .documents-shortcut {
+  display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;gap:10px;
+  min-height:48px;margin:0 0 8px;padding:10px 13px;border-radius:11px;
+  background:var(--soft);box-shadow:none;
+}
+body:not(.account-locked) .documents-shortcut svg {color:var(--accent)}
+body:not(.account-locked) :is(#v-form,#v-import,#v-account,#v-ai) {max-width:760px;margin-inline:auto}
+body:not(.account-locked) :is(#v-form,#v-import) {
+  padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--card);
+}
+body:not(.account-locked) :is(#v-form,#v-import) input:not([type="checkbox"]),
+body:not(.account-locked) :is(#v-form,#v-import) textarea {background:var(--bg);border-radius:10px}
+body:not(.account-locked) :is(.ai-hello,.ai-composer,.account-section,.account-advanced,.ai-profile-dialog) {border-radius:16px}
+body:not(.account-locked) .ai-hello {border:1px solid var(--line);background:var(--card)}
+body:not(.account-locked) .ai-hello::before {display:none}
+body:not(.account-locked) .ai-hello-symbol {background:var(--soft);color:var(--accent)}
+body:not(.account-locked) button.main,
+body:not(.account-locked) .button-primary,
+body:not(.account-locked) .ai-send-button {background:var(--accent);border-color:var(--accent)}
+body:not(.account-locked) nav.app-nav {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;
+  padding:5px;border:1px solid var(--line);border-radius:17px;
+  background:color-mix(in srgb,var(--card) 96%,transparent);box-shadow:0 5px 25px #14281e24;
+}
+body:not(.account-locked) nav.app-nav button {
+  justify-content:center;align-items:center;min-height:49px;max-width:none;gap:3px;
+  padding:4px 1px;border-radius:11px;font-size:clamp(.6rem,2.5vw,.73rem);line-height:1.2;
+}
+body:not(.account-locked) nav.app-nav button svg {width:21px;height:21px}
+body:not(.account-locked) nav.app-nav button.on {background:var(--soft);color:var(--accent);font-weight:780}
+@media (hover:hover) {
+  body:not(.account-locked) nav.app-nav button:not(.on):hover {background:var(--bg);color:var(--ink)}
+}
+@media (min-width:970px) {
+  body:not(.account-locked) {padding-left:224px}
+  body:not(.account-locked) main {max-width:1320px;padding:26px 32px 48px}
+  body:not(.account-locked) nav.app-nav {
+    inset:0 auto 0 0;width:224px;height:100dvh;margin:0;padding:30px 16px;
+    grid-template-columns:1fr;align-content:start;gap:6px;border-radius:0;
+    border-width:0 1px 0 0;background:var(--card);box-shadow:none;backdrop-filter:none;
+  }
+  .nav-brand {display:flex;align-items:center;gap:11px;padding:0 8px;margin:0 0 32px;font-size:1.04rem;letter-spacing:-.02em}
+  body:not(.account-locked) nav.app-nav button {
+    flex-direction:row;justify-content:flex-start;gap:11px;padding:9px 12px;font-size:.88rem;
+  }
+  body:not(.account-locked) #v-list.on {
+    grid-template-columns:minmax(0,1fr) minmax(300px,.61fr);
+    grid-template-areas:"top top" "vehicle vehicle" "stats service" "history service" "history tools" "history .";
+    grid-template-rows:auto auto auto auto auto 1fr;
+    column-gap:22px;row-gap:16px;align-items:start;
+  }
+  .dashboard-top {grid-area:top}
+  .dashboard-name img,.dashboard-name-mobile {display:none}
+  .dashboard-links {display:none}
+  .dashboard-name-desktop {display:block;font-size:1.15rem;letter-spacing:-.02em}
+  .home-header {grid-area:vehicle}
+  .overview-grid {grid-area:stats}
+  .dashboard-service {grid-area:service}
+  .dashboard-history {grid-area:history}
+  .dashboard-tools {grid-area:tools}
+  body:not(.account-locked) .home-header {min-height:239px}
+  body:not(.account-locked) .home-vehicle-heading h1 {font-size:clamp(2.4rem,4.2vw,4.25rem)}
+}
+@media (max-width:969px) {
+  html {scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:480px) {
+  body:not(.account-locked) .home-header {border-radius:18px;gap:4px}
+  body:not(.account-locked) .next .service-forecast-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.account-locked) .overview-card {min-height:91px}
+  .overview-card small {font-size:.67rem}
+  body:not(.account-locked) .filters {gap:5px}
+}
+@media (max-width:355px) {
+  body:not(.account-locked) .home-header {grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding:13px}
+  body:not(.account-locked) .overview-card {grid-template-columns:1fr;grid-template-areas:"label" "value" "sub"}
+  body:not(.account-locked) .overview-glyph {display:none}
+}
