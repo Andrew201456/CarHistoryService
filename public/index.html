@@ -215,78 +215,60 @@ nav button.on{color:var(--accent);font-weight:600}
   @media(max-width:380px){.account-gate .account-card{padding:22px 19px}}
 
   /* Login-only color treatment. Scoped to avoid changing the main app. */
-  body.account-locked{
-    color:#eef9ff;background:#091323
+  body.account-locked {background:#101a15;color-scheme:dark}
+  body.account-locked .account-gate {
+    display:grid;grid-template-columns:minmax(0,420px);align-content:center;
+    align-items:stretch;justify-items:stretch;gap:12px;
+    background:#101a15;
   }
-  body.account-locked .account-gate{
-    position:relative;isolation:isolate;
-    background:
-      radial-gradient(ellipse 65% 49% at 9% 8%,rgba(76,105,237,.32),transparent 81%),
-      radial-gradient(ellipse 64% 54% at 95% 91%,rgba(29,218,184,.22),transparent 80%),
-      radial-gradient(ellipse 44% 37% at 86% 13%,rgba(164,79,221,.16),transparent 85%),
-      linear-gradient(150deg,#0a1325,#11162a 52%,#0a1c29);
-    padding:max(22px,calc(env(safe-area-inset-top,0px) + 18px)) 16px
-      max(22px,calc(env(safe-area-inset-bottom,0px) + 18px))
+  .account-cover {
+    min-height:clamp(140px,29vh,235px);border:1px solid #33483d;border-radius:20px;
+    background:#1b2b23 url("/garage-cover.webp") center 56%/cover no-repeat;
   }
-  body.account-locked .account-gate::before{
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(171,198,240,.027) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(171,198,240,.027) 1px,transparent 1px);
-    background-size:36px 36px;
-    -webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 78%);
-    mask-image:radial-gradient(ellipse at center,#000,transparent 78%)
+  .account-gate .account-card {
+    position:relative;width:100%;padding:clamp(22px,5vw,36px);
+    border:1px solid #33483d;border-radius:20px;color:#edf5ee;background:#1a2821;
+    box-shadow:0 12px 32px #07120d36;
   }
-  .account-gate .account-card{
-    position:relative;overflow:hidden;
-    width:min(100%,405px);padding:29px 25px 26px;
-    border:1px solid transparent;border-radius:23px;
-    color:#edf8ff;
-    background:
-      linear-gradient(148deg,rgba(26,39,63,.97),rgba(14,27,43,.98)) padding-box,
-      linear-gradient(137deg,rgba(135,209,255,.63),rgba(144,126,240,.26) 53%,rgba(78,232,185,.55)) border-box;
-    box-shadow:0 25px 75px rgba(0,0,0,.35),
-      0 0 65px rgba(76,143,226,.07),inset 0 1px 0 rgba(255,255,255,.07)
-  }
-  .account-gate .account-card::before{
-    content:"";position:absolute;inset:0 0 auto;height:3px;pointer-events:none;
-    background:linear-gradient(90deg,#6df4d1 0%,#6acdf5 45%,#ba97fa 100%)
+  @media(min-width:850px) {
+    body.account-locked .account-gate {
+      grid-template-columns:minmax(0,620px) minmax(0,430px);gap:15px;
+      padding-inline:28px;
+    }
+    .account-cover {min-height:560px;background-position:54% center}
+    .account-gate .account-card {display:flex;flex-direction:column;justify-content:center}
   }
   .account-gate .account-identity{margin:0 0 29px}
   .account-gate .account-logo{
     display:block;flex:0 0 45px;width:45px;height:45px;
     max-width:45px;max-height:45px;border-radius:14px;
-    border:2px solid rgba(182,247,247,.65);
-    background:#b7e7f4;
-    box-shadow:0 6px 21px rgba(50,199,199,.18);
+    border:1px solid #52695b;
+    background:#294338;
     object-fit:cover
   }
   .account-gate .account-brand{
-    color:#e7fcff;font-size:.87rem;font-weight:750;letter-spacing:.7px
+    color:#e8f4eb;font-size:1.04rem;font-weight:770;letter-spacing:-.02em
   }
   .account-gate .account-options-trigger{
     width:43px;height:43px;min-width:43px;min-height:43px;
-    color:#9de5f2;border:1px solid rgba(126,179,215,.29);
-    border-radius:13px;background:rgba(109,176,228,.10);
+    color:#b8e4c4;border:1px solid #496254;
+    border-radius:13px;background:#283b31;
     transition:background .18s,border-color .18s,transform .18s
   }
   .account-gate .account-options-trigger:hover{
-    color:#d6fff6;background:rgba(90,206,190,.18);
-    border-color:rgba(128,237,212,.5)
+    color:#f0fcf3;background:#354c3f;
+    border-color:#7da88d
   }
   .account-gate .account-options-trigger:active{transform:scale(.97)}
   .account-gate #accountLoginPanel h1,
   .account-gate #accountRegisterPanel h2{
-    font-size:1.78rem;line-height:1.2;letter-spacing:normal;
-    font-weight:750;margin:0 0 22px;color:#efffff;
-    background:linear-gradient(110deg,#fff 17%,#a9edff 67%,#d4bdff);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent
+    font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.1;letter-spacing:-.035em;
+    font-weight:770;margin:0 0 22px;color:#f1faf3
   }
   .account-gate #accountRegisterPanel h2{font-size:1.52rem;margin-bottom:22px}
   .account-gate #accountLoginForm label,
   .account-gate #accountRegisterPanel .account-custom-form label{
-    color:#c6d9ee;font-size:.78rem;font-weight:750;
+    color:#d0e2d5;font-size:.78rem;font-weight:750;
     margin:0 0 8px;letter-spacing:.08px
   }
   .account-gate #accountLoginForm label+input+label,
@@ -296,20 +278,20 @@ nav button.on{color:var(--accent);font-weight:600}
   .account-gate #accountLoginForm input,
   .account-gate #accountRegisterPanel .account-custom-form input{
     width:100%;min-height:52px;
-    padding:12px 14px;border:1px solid rgba(137,180,220,.25);
-    border-radius:13px;background:rgba(7,17,32,.66);color:#f4fcff;
+    padding:12px 14px;border:1px solid #496053;
+    border-radius:13px;background:#131e18;color:#f0faf3;
     font-size:16px;font-weight:530;
     -webkit-appearance:none;appearance:none;
     transition:border-color .17s,box-shadow .17s,background .17s
   }
   .account-gate #accountLoginForm input::placeholder,
   .account-gate #accountRegisterPanel .account-custom-form input::placeholder{
-    color:#809bb3;opacity:1
+    color:#9eb4a5;opacity:1
   }
   .account-gate #accountLoginForm input:focus,
   .account-gate #accountRegisterPanel .account-custom-form input:focus{
-    border-color:#75e8d7;background:rgba(8,25,38,.9);
-    box-shadow:0 0 0 3px rgba(75,226,190,.13);outline:none
+    border-color:#9de9b3;background:#172820;
+    box-shadow:0 0 0 3px #b5f2c51d;outline:none
   }
   .account-gate #accountLoginForm input[aria-invalid="true"]{
     border-color:#ff9aa9
@@ -318,10 +300,9 @@ nav button.on{color:var(--accent);font-weight:600}
   .account-gate #accountRegisterPanel .account-primary{
     display:flex;align-items:center;justify-content:center;gap:10px;
     width:100%;min-height:54px;margin:21px 0 0;padding:12px 15px;
-    border:1px solid rgba(195,255,250,.46);border-radius:13px;
-    color:#0d253b;background:linear-gradient(112deg,#78f1d5,#79d4ff 53%,#aeaeff);
-    box-shadow:0 9px 26px rgba(63,197,220,.19),
-      inset 0 1px 0 rgba(255,255,255,.56);
+    border:1px solid #c3f4d0;border-radius:13px;
+    color:#14291c;background:#b8efc7;
+    box-shadow:none;
     font:inherit;font-size:.93rem;font-weight:750;
     transition:filter .18s,transform .18s,box-shadow .18s
   }
@@ -332,22 +313,22 @@ nav button.on{color:var(--accent);font-weight:600}
   .account-gate .account-login-button:hover,
   .account-gate #accountRegisterPanel .account-primary:hover{
     filter:brightness(1.06);
-    box-shadow:0 11px 29px rgba(68,202,224,.27)
+    box-shadow:0 11px 29px #99deac38
   }
   .account-gate .account-login-button:hover svg{transform:translateX(3px)}
   .account-gate .account-login-button:active,
   .account-gate #accountRegisterPanel .account-primary:active{transform:scale(.99)}
-  .account-gate .account-message{color:#a9e4e5}
+  .account-gate .account-message{color:#b6e4c4}
   .account-gate .account-message.error{color:#ffb2c1}
-  .account-gate .account-back{color:#9bdce6}
-  .account-gate .account-safety-note{color:#9eafc5}
+  .account-gate .account-back{color:#b6e4c4}
+  .account-gate .account-safety-note{color:#a9bdaf}
   .account-gate .account-install-trigger{
-    min-height:46px;margin-top:15px;border:1px solid rgba(122,210,224,.35);
-    border-radius:12px;color:#b9f6ed;background:rgba(58,175,184,.10);
+    min-height:46px;margin-top:15px;border:1px solid #496254;
+    border-radius:12px;color:#b6e4c4;background:#283b31;
     transition:background .18s,border-color .18s
   }
   .account-gate .account-install-trigger:hover{
-    background:rgba(68,201,193,.18);border-color:#78e9d8
+    background:#354c3f;border-color:#9de9b3
   }
   @media(max-width:390px){
     .account-gate .account-card{padding:26px 19px 22px;border-radius:19px}
@@ -366,9 +347,9 @@ nav button.on{color:var(--accent);font-weight:600}
   }
   .account-gate #accountLoginForm .account-remember-line input[type="checkbox"]{
     display:block;flex:0 0 21px;width:21px;height:21px;min-width:21px;
-    min-height:21px;margin:0;padding:0;border:1px solid #85d8e6;
+    min-height:21px;margin:0;padding:0;border:1px solid #9de9b3;
     border-radius:6px;-webkit-appearance:auto;appearance:auto;
-    accent-color:#74efcc;box-shadow:none
+    accent-color:#b8efc7;box-shadow:none
   }
   html.account-restoring body.account-locked .account-gate{
     visibility:hidden;pointer-events:none
@@ -387,13 +368,13 @@ nav button.on{color:var(--accent);font-weight:600}
 </style>
 </head>
 <body class="account-locked">
-<div class="car-ambient" aria-hidden="true"></div>
 <section id="accountGate" class="account-gate" aria-label="Πρόσβαση λογαριασμού">
+  <div class="account-cover" aria-hidden="true"></div>
   <div class="account-card">
     <div class="account-identity">
       <div class="account-lockup">
         <img src="/app-icon-192.png" alt="" class="account-logo" width="42" height="42">
-        <span class="account-brand">CAR HISTORY</span>
+        <span class="account-brand">Car History</span>
       </div>
       <button id="accountOpenRegister" class="account-options-trigger" type="button"
         aria-label="Νέος λογαριασμός" aria-controls="accountRegisterPanel"
@@ -473,10 +454,25 @@ nav button.on{color:var(--accent);font-weight:600}
   </div>
 </section>
 
+<nav class="app-nav" aria-label="Κύρια πλοήγηση">
+  <div class="nav-brand"><img src="/app-icon-192.png" alt="" width="38" height="38"><strong>Car History</strong></div>
+  <button data-v="list" class="on" aria-current="page" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7M5 10v9h5v-5h4v5h5v-9"/></svg></span><span>Αρχική</span></button>
+  <button data-v="form" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span id="navAdd">Προσθήκη</span></button>
+  <button data-v="import" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span>Εισαγωγή</span></button>
+  <button data-v="ai" type="button" aria-label="AI Μηχανικός" title="AI Μηχανικός"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1m-8.6 8.6-2.1 2.1"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 11h.01M14 11h.01M10 14c1.2 1 2.8 1 4 0"/></svg></span><span>AI</span></button>
+  <button data-v="account" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20v-1.5c0-3 2.6-5 7.5-5s7.5 2 7.5 5V20"/></svg></span><span>Προφίλ</span></button>
+</nav>
+
 <main>
-
-
 <section class="view on" id="v-list">
+  <div class="dashboard-top">
+    <div class="dashboard-name">
+      <img src="/app-icon-192.png" alt="" width="34" height="34">
+      <span class="dashboard-name-mobile">Car History</span>
+      <span class="dashboard-name-desktop">Το γκαράζ μου</span>
+    </div>
+    <div id="syncst" role="status" aria-live="polite"></div>
+  </div>
   <header class="home-header">
     <div class="home-vehicle-heading">
       <div class="vehicle-eyebrow"><span aria-hidden="true"></span> ΤΟ ΑΥΤΟΚΙΝΗΤΟ ΜΟΥ</div>
@@ -488,7 +484,13 @@ nav button.on{color:var(--accent);font-weight:600}
         <span aria-hidden="true">›</span>
       </button>
     </div>
-    <button type="button" id="garageHero" class="garage-hero" data-state="unknown" aria-label="Αλλαγή εικόνας αυτοκινήτου"><span class="garage-glow" aria-hidden="true"></span><img id="garageCar" src="/garage-car.svg" alt="" width="140" height="100"><span class="garage-pencil" aria-hidden="true">✎</span></button>
+    <button type="button" id="garageHero" class="garage-hero" data-state="unknown" aria-label="Αλλαγή εικόνας αυτοκινήτου">
+      <span class="garage-glow" aria-hidden="true"></span>
+      <img id="garageCar" src="/garage-car.svg" alt="" width="140" height="100">
+      <span class="garage-pencil" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 11-11a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Zm9-9 3 3"/></svg>
+      </span>
+    </button>
     <button type="button" id="installBtn" class="install-trigger" hidden>
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -497,89 +499,108 @@ nav button.on{color:var(--accent);font-weight:600}
       Εγκατάσταση
     </button>
   </header>
-  <div id="syncst" role="status" aria-live="polite"></div>
-  <div class="next" id="next"></div>
-  <div id="dueSummary" class="due-summary" aria-label="Προθεσμίες αυτοκινήτου" aria-live="polite"></div>
-  <button type="button" id="documentsShortcut" class="documents-shortcut">📁 Έγγραφα αυτοκινήτου <span aria-hidden="true">›</span></button>
   <div class="overview-grid" aria-label="Σύνοψη">
     <div class="overview-card overview-cost"><span class="overview-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15V5Zm0 5h-5a2 2 0 0 0 0 4h5M16 12h.01"/></svg></span><span class="overview-label">Έξοδα φέτος</span><strong id="yearSpent">—</strong><small id="yearSpentLabel"></small></div>
     <div class="overview-card overview-visits"><span class="overview-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M9 3v4m6-4v4M8 11h8m-8 4h5"/></svg></span><span class="overview-label">Επισκέψεις</span><strong id="serviceCount">—</strong><small>Συνολικές καταχωρήσεις</small></div>
   </div>
-  <details class="extra-panel obligations-panel" id="obligationsPanel">
-    <summary><span>Υποχρεώσεις αυτοκινήτου</span><span class="summary-right"><b id="obligationsCount"></b><span aria-hidden="true">⌄</span></span></summary>
-    <p class="subtext">Συμπλήρωσε τις δικές σου ημερομηνίες λήξης. Θα εμφανίζονται επάνω, δίπλα στην υπενθύμιση service.</p>
-    <div class="obligations-editor">
-      <div><label for="dueInsurance">Ασφάλεια · λήξη</label><input id="dueInsurance" type="date"><label for="costInsurance">Τελευταίο κόστος (€)</label><input id="costInsurance" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 260"><button type="button" class="obligation-document-link" data-obligation-document="insurance">📎 Έγγραφο Ασφάλειας</button></div>
-      <div><label for="dueKteo">ΚΤΕΟ · λήξη</label><input id="dueKteo" type="date"><label for="costKteo">Τελευταίο κόστος (€)</label><input id="costKteo" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 50"><button type="button" class="obligation-document-link" data-obligation-document="kteo">📎 Έγγραφο ΚΤΕΟ</button></div>
-      <div><label for="dueTax">Τέλη · λήξη</label><input id="dueTax" type="date"><label for="costTax">Τελευταίο κόστος (€)</label><input id="costTax" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 280"><button type="button" class="obligation-document-link" data-obligation-document="tax">📎 Έγγραφο Τελών</button></div>
-      <div><label for="dueEmissions">Κάρτα καυσαερίων · λήξη</label><input id="dueEmissions" type="date"><label for="costEmissions">Τελευταίο κόστος (€)</label><input id="costEmissions" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 10"><button type="button" class="obligation-document-link" data-obligation-document="emissions">📎 Έγγραφο Καυσαερίων</button></div>
-    </div>
-    <p class="subtext">Η ημερομηνία και το τελευταίο κόστος συγχρονίζονται στον λογαριασμό. Για να μετρά η πληρωμή στα ετήσια έξοδα, πρόσθεσέ την και στο ιστορικό ως «Έξοδα οχήματος».</p>
-  </details>
-  <details class="extra-panel document-panel" id="documentsPanel">
-    <summary><span>📁 Έγγραφα αυτοκινήτου</span><span class="summary-right"><b id="documentsCount">0</b><span aria-hidden="true">⌄</span></span></summary>
-    <p class="subtext">Ασφάλεια, ΚΤΕΟ, δίπλωμα, άδεια κυκλοφορίας και αποδείξεις. Τα αρχεία μένουν μόνο σε αυτή τη συσκευή και δεν συγχρονίζονται.</p>
-    <form id="documentForm" class="document-form">
-      <label for="documentKind">Είδος εγγράφου</label>
-      <select id="documentKind">
-        <option value="insurance">Ασφαλιστήριο / πράσινη κάρτα</option>
-        <option value="kteo">Δελτίο ΚΤΕΟ</option>
-        <option value="license">Δίπλωμα οδήγησης</option>
-        <option value="registration">Άδεια κυκλοφορίας</option>
-        <option value="tax">Απόδειξη τελών κυκλοφορίας</option>
-        <option value="emissions">Κάρτα καυσαερίων</option>
-        <option value="roadside">Οδική βοήθεια</option>
-        <option value="receipt">Τιμολόγιο / απόδειξη</option>
-        <option value="other">Άλλο έγγραφο</option>
-      </select>
-      <label for="documentTitle">Όνομα / περιγραφή (προαιρετικό)</label>
-      <input id="documentTitle" maxlength="100" placeholder="π.χ. Ασφάλεια 2026">
-      <label for="documentExpiry">Ημερομηνία λήξης (προαιρετικό)</label>
-      <input id="documentExpiry" type="date">
-      <label for="documentCost">Κόστος (€) (προαιρετικό)</label>
-      <input id="documentCost" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 280">
-      <label for="documentFile">PDF ή φωτογραφία</label>
-      <input id="documentFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*" required>
-      <button class="main document-save" id="documentSave" type="submit">+ Αποθήκευση εγγράφου</button>
-      <p class="document-status" id="documentStatus" role="status" aria-live="polite"></p>
-    </form>
-    <div id="documentsList" class="document-list"></div>
-    <p class="document-privacy">Έως 25 MB/έγγραφο, 100 MB/λογαριασμό. Τα έγγραφα αποθηκεύονται ιδιωτικά στο Cloudflare και συγχρονίζονται μεταξύ συσκευών. Κρατάμε και τοπικά αντίγραφα όπου είναι δυνατό. Δεν υπάρχει πρόσθετη end-to-end κρυπτογράφηση· προστάτευσε τον κωδικό του λογαριασμού σου. Οι φωτογραφίες δεν αντικαθιστούν κατ' ανάγκη επίσημα έγγραφα.</p>
-  </details>
-  <details class="extra-panel" id="reminderPanel">
-    <summary><span>Υπενθυμίσεις συντήρησης</span><span class="summary-right"><b id="reminderCount"></b><span aria-hidden="true">⌄</span></span></summary>
-    <p class="subtext">Βάλε μια εργασία και τα χιλιόμετρα που πρέπει να γίνει. Δεν χρειάζεται ξεχωριστή οθόνη.</p>
-    <div id="remindersList"></div>
-    <div id="reminderEditor" class="reminder-editor" hidden>
-      <label for="remName">Τι χρειάζεται;</label><input id="remName" placeholder="π.χ. Αλλαγή λαδιών" maxlength="110">
-      <div class="row"><div><label for="remDue">Στα χιλιόμετρα</label><input id="remDue" type="text" inputmode="numeric" placeholder="π.χ. 165000"></div>
-      <div><label for="remRepeat">Επανάληψη κάθε (χλμ)</label><input id="remRepeat" type="text" inputmode="numeric" placeholder="Προαιρετικό"></div></div>
-      <div class="reminder-buttons"><button type="button" id="remSave" class="button-primary">Αποθήκευση</button><button type="button" id="remCancel">Άκυρο</button></div>
-    </div>
-    <button class="light-add" type="button" id="remAdd">+ Νέα υπενθύμιση</button>
-  </details>
-  <details class="extra-panel" id="expensePanel">
-    <summary><span>Έξοδα &amp; στατιστικά</span><span class="summary-right" aria-hidden="true">⌄</span></summary>
-    <label for="expenseYear">Προβολή εξόδων</label>
-    <select id="expenseYear"></select>
-    <div id="expenseDetails"></div>
-  </details>
-  <div class="history-title"><h2>Ιστορικό αυτοκινήτου</h2></div>
-  <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Αναζήτηση: λάδια, φρένα, συνεργείο...">
-  <div class="filters" role="group" aria-label="Φίλτρο ιστορικού">
-    <button type="button" data-filter="all" class="selected" aria-pressed="true">Όλα</button>
-    <button type="button" data-filter="regular" aria-pressed="false">Τακτικά service</button>
-    <button type="button" data-filter="repair" aria-pressed="false">Επισκευές</button>
-    <button type="button" data-filter="tires" aria-pressed="false">Ελαστικά</button>
-    <button type="button" data-filter="improvements" aria-pressed="false">Βελτιώσεις</button>
-    <button type="button" data-filter="expenses" aria-pressed="false">Έξοδα οχήματος</button>
+  <div class="dashboard-links">
+    <a href="#historyHeading">Ιστορικό <span aria-hidden="true">↓</span></a>
+    <a href="#vehicleToolsHeading">Οργάνωση οχήματος <span aria-hidden="true">↓</span></a>
   </div>
-  <div class="count" id="count"></div>
-  <div id="list"></div>
+  <section class="dashboard-service" aria-label="Συντήρηση και προθεσμίες">
+    <div class="next" id="next"></div>
+    <div id="dueSummary" class="due-summary" aria-label="Προθεσμίες αυτοκινήτου" aria-live="polite"></div>
+  </section>
+  <section class="dashboard-history" aria-labelledby="historyHeading">
+    <div class="history-title">
+      <h2 id="historyHeading" tabindex="-1">Ιστορικό αυτοκινήτου</h2>
+      <button type="button" class="history-add" id="historyAdd">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Προσθήκη
+      </button>
+    </div>
+    <div class="history-search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4 4"/></svg>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Αναζήτηση στο ιστορικό" placeholder="Αναζήτηση: λάδια, φρένα, συνεργείο…">
+    </div>
+    <div class="filters" role="group" aria-label="Φίλτρο ιστορικού">
+      <button type="button" data-filter="all" class="selected" aria-pressed="true">Όλα</button>
+      <button type="button" data-filter="regular" aria-pressed="false">Τακτικά service</button>
+      <button type="button" data-filter="repair" aria-pressed="false">Επισκευές</button>
+      <button type="button" data-filter="tires" aria-pressed="false">Ελαστικά</button>
+      <button type="button" data-filter="improvements" aria-pressed="false">Βελτιώσεις</button>
+      <button type="button" data-filter="expenses" aria-pressed="false">Έξοδα οχήματος</button>
+    </div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </section>
+  <section class="dashboard-tools" aria-labelledby="vehicleToolsHeading">
+    <h2 id="vehicleToolsHeading" tabindex="-1">Οργάνωση οχήματος</h2>
+    <button type="button" id="documentsShortcut" class="documents-shortcut"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> Έγγραφα αυτοκινήτου <span aria-hidden="true">›</span></button>
+    <details class="extra-panel obligations-panel" id="obligationsPanel">
+      <summary><span>Υποχρεώσεις αυτοκινήτου</span><span class="summary-right"><b id="obligationsCount"></b><span aria-hidden="true">⌄</span></span></summary>
+      <p class="subtext">Συμπλήρωσε τις δικές σου ημερομηνίες λήξης. Θα εμφανίζονται επάνω, δίπλα στην υπενθύμιση service.</p>
+      <div class="obligations-editor">
+        <div><label for="dueInsurance">Ασφάλεια · λήξη</label><input id="dueInsurance" type="date"><label for="costInsurance">Τελευταίο κόστος (€)</label><input id="costInsurance" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 260"><button type="button" class="obligation-document-link" data-obligation-document="insurance">📎 Έγγραφο Ασφάλειας</button></div>
+        <div><label for="dueKteo">ΚΤΕΟ · λήξη</label><input id="dueKteo" type="date"><label for="costKteo">Τελευταίο κόστος (€)</label><input id="costKteo" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 50"><button type="button" class="obligation-document-link" data-obligation-document="kteo">📎 Έγγραφο ΚΤΕΟ</button></div>
+        <div><label for="dueTax">Τέλη · λήξη</label><input id="dueTax" type="date"><label for="costTax">Τελευταίο κόστος (€)</label><input id="costTax" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 280"><button type="button" class="obligation-document-link" data-obligation-document="tax">📎 Έγγραφο Τελών</button></div>
+        <div><label for="dueEmissions">Κάρτα καυσαερίων · λήξη</label><input id="dueEmissions" type="date"><label for="costEmissions">Τελευταίο κόστος (€)</label><input id="costEmissions" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 10"><button type="button" class="obligation-document-link" data-obligation-document="emissions">📎 Έγγραφο Καυσαερίων</button></div>
+      </div>
+      <p class="subtext">Η ημερομηνία και το τελευταίο κόστος συγχρονίζονται στον λογαριασμό. Για να μετρά η πληρωμή στα ετήσια έξοδα, πρόσθεσέ την και στο ιστορικό ως «Έξοδα οχήματος».</p>
+    </details>
+    <details class="extra-panel document-panel" id="documentsPanel">
+      <summary><span>Έγγραφα αυτοκινήτου</span><span class="summary-right"><b id="documentsCount">0</b><span aria-hidden="true">⌄</span></span></summary>
+      <p class="subtext">Ασφάλεια, ΚΤΕΟ, δίπλωμα, άδεια κυκλοφορίας και αποδείξεις.</p>
+      <form id="documentForm" class="document-form">
+        <label for="documentKind">Είδος εγγράφου</label>
+        <select id="documentKind">
+          <option value="insurance">Ασφαλιστήριο / πράσινη κάρτα</option>
+          <option value="kteo">Δελτίο ΚΤΕΟ</option>
+          <option value="license">Δίπλωμα οδήγησης</option>
+          <option value="registration">Άδεια κυκλοφορίας</option>
+          <option value="tax">Απόδειξη τελών κυκλοφορίας</option>
+          <option value="emissions">Κάρτα καυσαερίων</option>
+          <option value="roadside">Οδική βοήθεια</option>
+          <option value="receipt">Τιμολόγιο / απόδειξη</option>
+          <option value="other">Άλλο έγγραφο</option>
+        </select>
+        <label for="documentTitle">Όνομα / περιγραφή (προαιρετικό)</label>
+        <input id="documentTitle" maxlength="100" placeholder="π.χ. Ασφάλεια 2026">
+        <label for="documentExpiry">Ημερομηνία λήξης (προαιρετικό)</label>
+        <input id="documentExpiry" type="date">
+        <label for="documentCost">Κόστος (€) (προαιρετικό)</label>
+        <input id="documentCost" type="number" min="0" max="999999" step="0.01" inputmode="decimal" placeholder="π.χ. 280">
+        <label for="documentFile">PDF ή φωτογραφία</label>
+        <input id="documentFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/*" required>
+        <button class="main document-save" id="documentSave" type="submit">+ Αποθήκευση εγγράφου</button>
+        <p class="document-status" id="documentStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div id="documentsList" class="document-list"></div>
+      <p class="document-privacy">Έως 25 MB/έγγραφο, 100 MB/λογαριασμό. Τα έγγραφα αποθηκεύονται ιδιωτικά στο Cloudflare και συγχρονίζονται μεταξύ συσκευών. Κρατάμε και τοπικά αντίγραφα όπου είναι δυνατό. Δεν υπάρχει πρόσθετη end-to-end κρυπτογράφηση· προστάτευσε τον κωδικό του λογαριασμού σου. Οι φωτογραφίες δεν αντικαθιστούν κατ' ανάγκη επίσημα έγγραφα.</p>
+    </details>
+    <details class="extra-panel" id="reminderPanel">
+      <summary><span>Υπενθυμίσεις συντήρησης</span><span class="summary-right"><b id="reminderCount"></b><span aria-hidden="true">⌄</span></span></summary>
+      <p class="subtext">Βάλε μια εργασία και τα χιλιόμετρα που πρέπει να γίνει. Δεν χρειάζεται ξεχωριστή οθόνη.</p>
+      <div id="remindersList"></div>
+      <div id="reminderEditor" class="reminder-editor" hidden>
+        <label for="remName">Τι χρειάζεται;</label><input id="remName" placeholder="π.χ. Αλλαγή λαδιών" maxlength="110">
+        <div class="row"><div><label for="remDue">Στα χιλιόμετρα</label><input id="remDue" type="text" inputmode="numeric" placeholder="π.χ. 165000"></div>
+        <div><label for="remRepeat">Επανάληψη κάθε (χλμ)</label><input id="remRepeat" type="text" inputmode="numeric" placeholder="Προαιρετικό"></div></div>
+        <div class="reminder-buttons"><button type="button" id="remSave" class="button-primary">Αποθήκευση</button><button type="button" id="remCancel">Άκυρο</button></div>
+      </div>
+      <button class="light-add" type="button" id="remAdd">+ Νέα υπενθύμιση</button>
+    </details>
+    <details class="extra-panel" id="expensePanel">
+      <summary><span>Έξοδα &amp; στατιστικά</span><span class="summary-right" aria-hidden="true">⌄</span></summary>
+      <label for="expenseYear">Προβολή εξόδων</label>
+      <select id="expenseYear"></select>
+      <div id="expenseDetails"></div>
+    </details>
+  </section>
 </section>
 
 <section class="view" id="v-form">
-  <h1 id="formTitle">Νέα καταχώρηση</h1>
+  <h1 id="formTitle" tabindex="-1">Νέα καταχώρηση</h1>
   <div id="draftNotice" class="draft-notice" hidden><span>↺ Επαναφέρθηκε η πρόχειρη καταχώρηση.</span><button type="button" id="draftDiscard">Νέα, κενή φόρμα</button></div>
   <div class="row">
     <div><label for="date">Ημερομηνία</label><input type="text" id="date" inputmode="numeric" maxlength="10" placeholder="ΗΗ-ΜΜ-ΕΕΕΕ" autocomplete="off"></div>
@@ -647,10 +668,10 @@ nav button.on{color:var(--accent);font-weight:600}
 </section>
 
 <section class="view" id="v-import">
-  <h1>🤖 Εισαγωγή με AI</h1>
+  <h1>Εισαγωγή με AI</h1>
   <p class="note">Φωτογράφισε το βιβλίο service ή επικόλλησε κείμενο. Έλεγξε τις εγγραφές πριν τις αποθηκεύσεις.</p>
   <label for="impPhotos" class="import-photo-picker">
-    <span class="import-photo-picker-icon" aria-hidden="true">📷</span>
+    <span class="import-photo-picker-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.3"/></svg></span>
     <span><strong>Προσθήκη φωτογραφιών</strong><small>Βιβλίο service · αποδείξεις · έως 8 εικόνες</small></span>
     <span class="import-photo-picker-plus" aria-hidden="true">+</span>
   </label>
@@ -703,7 +724,7 @@ nav button.on{color:var(--accent);font-weight:600}
   <header class="account-page-header">
     <div>
       <span class="account-page-eyebrow">Ο ΛΟΓΑΡΙΑΣΜΟΣ ΜΟΥ</span>
-      <h1>Account</h1>
+      <h1>Λογαριασμός</h1>
       <p class="note">Ρυθμίσεις και προσωπικές επιλογές για το αυτοκίνητό σου.</p>
     </div>
     <div class="account-page-icon" aria-hidden="true">
@@ -809,15 +830,6 @@ nav button.on{color:var(--accent);font-weight:600}
   <p id="installHelpText"></p>
   <button type="button" id="installDismiss">Κατάλαβα</button>
 </dialog>
-
-<nav class="glass-nav" aria-label="Κύρια πλοήγηση">
-  <span class="glass-selection" aria-hidden="true"></span>
-  <button data-v="list" class="on" aria-current="page" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span>Αρχική</span></button>
-  <button data-v="form" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span id="navAdd">Προσθήκη</span></button>
-  <button data-v="import" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span>Εισαγωγή</span></button>
-  <button data-v="ai" type="button" aria-label="AI Μηχανικός" title="AI Μηχανικός"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1m-8.6 8.6-2.1 2.1"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 11h.01M14 11h.01M10 14c1.2 1 2.8 1 4 0"/></svg></span><span>AI</span></button>
-  <button data-v="account" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20v-1.5c0-3 2.6-5 7.5-5s7.5 2 7.5 5V20"/></svg></span><span>Account</span></button>
-</nav>
 
 <script>
 // Per-account keys: no user's data, cache or sync revisions are shared locally.
@@ -1141,9 +1153,9 @@ function hl(text,q){
   while((idx=n.indexOf(nq,i))!==-1){out+=esc(s.slice(i,idx))+"<mark>"+esc(s.slice(idx,idx+nq.length))+"</mark>";i=idx+nq.length}
   return out+esc(s.slice(i));
 }
-const glassNav=document.querySelector("nav");
+const appNav=document.querySelector("nav");
 function show(v){
-  const buttons=[...glassNav.querySelectorAll("button[data-v]")];
+  const buttons=[...appNav.querySelectorAll("button[data-v]")];
   const index=buttons.findIndex(b=>b.dataset.v===v);
   if(index<0||!$("v-"+v))return;
   const changed=!buttons[index].classList.contains("on");
@@ -1153,7 +1165,6 @@ function show(v){
     if(i===index)b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
-  glassNav.style.setProperty("--glass-index",String(index));
   if(changed&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     const icon=buttons[index].querySelector(".ic");
     if(icon?.animate){
@@ -1163,7 +1174,8 @@ function show(v){
   }
   window.scrollTo(0,0);
 }
-glassNav.onclick=e=>{const b=e.target.closest("button[data-v]");if(b)show(b.dataset.v)};
+appNav.onclick=e=>{const b=e.target.closest("button[data-v]");if(b)show(b.dataset.v)};
+$("historyAdd").onclick=()=>{show("form");$("formTitle").focus()};
 
 /* Εκτίμηση ημερομηνίας βάσει των πιο πρόσφατων τακτικών service.
    Δεν χρησιμοποιούμε την ημερομηνία μόνο για να προβλέψουμε το όριο χλμ:
@@ -1444,7 +1456,7 @@ function render(){
   if(!res.length){
     const allHidden=HISTORY_KINDS.every(kind=>!isKindVisible(kind));
     L.innerHTML='<div class="empty">'+(allHidden?
-      "Έχεις κρύψει όλες τις κατηγορίες. Μπορείς να τις εμφανίσεις ξανά από το Account.":
+      "Έχεις κρύψει όλες τις κατηγορίες. Μπορείς να τις εμφανίσεις ξανά από το Προφίλ.":
       items.length?"Δεν βρέθηκε τίποτα στις ορατές κατηγορίες.":
       "Δεν υπάρχουν καταχωρήσεις ακόμα. Πάτα «Προσθήκη» για να βάλεις την πρώτη.")+'</div>';
     return;
