@@ -1,5 +1,5 @@
 /* Cache only the application shell; never cache authenticated /api requests. */
-const CACHE="carhistory-shell-v46";
+const CACHE="carhistory-shell-v47";
 const ASSETS=[
  "/","/index.html","/ui.css","/features.js","/documents.js","/ai-mechanic.js","/account.js","/manifest.webmanifest",
  "/garage.js","/garage-cover.webp","/garage-car.svg","/car-focus.webp","/app-icon-192.png","/app-icon-512.png","/icon.png","/apple-touch-icon.png"
