@@ -458,6 +458,7 @@ nav button.on{color:var(--accent);font-weight:600}
 </section>
 
 <nav class="app-nav" aria-label="Κύρια πλοήγηση">
+  <span class="glass-selection" aria-hidden="true"></span>
   <div class="nav-brand"><img src="/app-icon-192.png" alt="" width="38" height="38"><strong>Car History</strong></div>
   <button data-v="list" class="on" aria-current="page" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7M5 10v9h5v-5h4v5h5v-9"/></svg></span><span>Αρχική</span></button>
   <button data-v="form" type="button"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span id="navAdd">Προσθήκη</span></button>
@@ -502,16 +503,16 @@ nav button.on{color:var(--accent);font-weight:600}
       Εγκατάσταση
     </button>
   </header>
-  <div class="overview-grid" aria-label="Σύνοψη">
-    <div class="overview-card overview-cost"><span class="overview-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15V5Zm0 5h-5a2 2 0 0 0 0 4h5M16 12h.01"/></svg></span><span class="overview-label">Έξοδα φέτος</span><strong id="yearSpent">—</strong><small id="yearSpentLabel"></small></div>
-    <div class="overview-card overview-visits"><span class="overview-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M9 3v4m6-4v4M8 11h8m-8 4h5"/></svg></span><span class="overview-label">Επισκέψεις</span><strong id="serviceCount">—</strong><small>Συνολικές καταχωρήσεις</small></div>
-  </div>
   <div class="dashboard-links">
     <a href="#historyHeading">Ιστορικό <span aria-hidden="true">↓</span></a>
     <a href="#vehicleToolsHeading">Οργάνωση οχήματος <span aria-hidden="true">↓</span></a>
   </div>
   <section class="dashboard-service" aria-label="Συντήρηση και προθεσμίες">
     <div class="next" id="next"></div>
+    <div class="overview-grid" aria-label="Σύνοψη">
+      <div class="overview-card overview-cost"><span class="overview-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h15V5Zm0 5h-5a2 2 0 0 0 0 4h5M16 12h.01"/></svg></span><span class="overview-label">Έξοδα φέτος</span><strong id="yearSpent">—</strong><small id="yearSpentLabel"></small></div>
+      <div class="overview-card overview-visits"><span class="overview-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M9 3v4m6-4v4M8 11h8m-8 4h5"/></svg></span><span class="overview-label">Επισκέψεις</span><strong id="serviceCount">—</strong><small>Συνολικές καταχωρήσεις</small></div>
+    </div>
     <div id="dueSummary" class="due-summary" aria-label="Προθεσμίες αυτοκινήτου" aria-live="polite"></div>
   </section>
   <section class="dashboard-history" aria-labelledby="historyHeading">
@@ -1168,6 +1169,7 @@ function show(v){
     if(i===index)b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
+  appNav.style.setProperty("--glass-index",String(index));
   if(changed&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     const icon=buttons[index].querySelector(".ic");
     if(icon?.animate){
