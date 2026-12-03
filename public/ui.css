@@ -898,7 +898,6 @@ body.account-locked nav{display:none!important}
   color:var(--ink);font-size:.88rem;font-weight:760;text-align:left;
   box-shadow:var(--shadow)
 }
-.documents-shortcut span{margin-left:auto;font-size:1.4rem;color:var(--mute);line-height:1}
 .documents-shortcut:active{transform:scale(.99)}
 
 /* Connected vehicle document records, protected cloud vault and preview. */
@@ -1735,12 +1734,21 @@ body:not(.account-locked) .history-card .actions button {border-radius:9px}
 .dashboard-tools h2 {margin-bottom:12px}
 body:not(.account-locked) .dashboard-tools .extra-panel {border-radius:13px;margin-bottom:8px}
 body:not(.account-locked) .dashboard-tools .extra-panel summary {min-height:51px;font-size:.86rem}
-body:not(.account-locked) .documents-shortcut {
-  display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;gap:10px;
-  min-height:48px;margin:0 0 8px;padding:10px 13px;border-radius:11px;
-  background:var(--soft);box-shadow:none;
+body:not(.account-locked) .dashboard-service .document-panel {
+  margin:0;padding:0 12px;border-radius:13px;
 }
-body:not(.account-locked) .documents-shortcut svg {color:var(--accent)}
+body:not(.account-locked) .dashboard-service .document-panel:not([open]) {
+  padding:0;background:var(--soft);border-color:color-mix(in srgb,var(--accent) 23%,var(--line));
+}
+body:not(.account-locked) .document-panel .documents-shortcut {
+  display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;gap:10px;
+  min-height:49px;margin:0;padding:10px 12px;border:0;border-radius:12px;
+  background:none;box-shadow:none;font-size:.86rem;
+}
+body:not(.account-locked) .document-panel[open] .documents-shortcut {
+  padding-inline:0;margin-bottom:12px;border-bottom:1px solid var(--line);border-radius:0;
+}
+body:not(.account-locked) .document-panel .documents-shortcut svg {color:var(--accent)}
 body:not(.account-locked) :is(#v-form,#v-import,#v-account,#v-ai) {max-width:760px;margin-inline:auto}
 body:not(.account-locked) :is(#v-form,#v-import) {
   padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:18px;background:var(--card);

@@ -400,11 +400,9 @@
       }
     }
   });
-  $("documentsShortcut")?.addEventListener("click",()=>{
-    const panel=$("documentsPanel");
-    panel.open=true;
-    panel.scrollIntoView({behavior:"smooth",block:"start"});
-    fillObligationFields();
+  const documentsPanel=$("documentsPanel");
+  documentsPanel.addEventListener("toggle",()=>{
+    if(documentsPanel.open)fillObligationFields();
   });
   $("documentPreviewClose").addEventListener("click",()=>$("documentPreview").close());
   $("documentPreview").addEventListener("close",()=>{
