@@ -1266,6 +1266,21 @@ function serviceBaseline(records,last,targetKm,now=new Date()){
   if(date===null||date>mileageDay(now)||!km||targetKm<=km)return null;
   return estimateNextServiceDate(records,km,targetKm,new Date(last.date+"T12:00:00"));
 }
+// The annual deadline is a calendar anniversary, not a rolling 365-day window.
+function annualServiceDeadline(last,now=new Date()){
+  const ms=parseMileageDay(last?.date);
+  if(ms===null||ms>mileageDay(now))return null;
+  const d=new Date(ms),year=d.getUTCFullYear()+1,month=d.getUTCMonth();
+  const day=Math.min(d.getUTCDate(),new Date(Date.UTC(year,month+1,0)).getUTCDate());
+  return new Date(Date.UTC(year,month,day));
+}
+function cappedMileageForecast(estimate,last,now=new Date()){
+  const deadline=annualServiceDeadline(last,now);
+  if(deadline&&(!estimate||estimate.date.getTime()>=deadline.getTime())){
+    return {...(estimate||{}),date:deadline,annualLimit:true,annualOverdue:deadline.getTime()<=mileageDay(now)};
+  }
+  return estimate;
+}
 function estimateFromMileage(readings,last,currentKm,targetKm,now=new Date()){
   const serviceDate=parseMileageDay(last?.date),serviceKm=intOf(last?.km);
   if(!Number.isFinite(currentKm)||currentKm<=0||currentKm>=targetKm)return null;
@@ -1329,12 +1344,14 @@ function renderNext(){
     const dateLabel=date=>new Intl.DateTimeFormat("el-GR",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(date);
     const rateLabel=rate=>Math.round(rate).toLocaleString("el-GR")+" χλμ./ημέρα";
     const baseline=serviceBaseline(items,last,next);
-    const dynamic=cur>=lk&&cur<next?estimateFromMileage(settings.mileageReadings,last,cur,next):null;
     const due=cur>=next;
+    const mileageEstimate=cur>=lk&&cur<next?estimateFromMileage(settings.mileageReadings,last,cur,next):null;
+    const dynamic=due?null:cappedMileageForecast(mileageEstimate,last);
+    const annualDue=Boolean(dynamic?.annualOverdue);
     html+='<div class="service-forecast-pair" aria-label="Εκτιμήσεις επόμενου service">';
     html+='<div class="service-forecast"><span>Βάσει προηγούμενων service</span><strong>'+(baseline?esc(dateLabel(baseline.date)):'—')+'</strong><small>'+(baseline?esc(rateLabel(baseline.dailyKm)):'Χρειάζονται 2 τακτικά service με ημερομηνία και χλμ.')+'</small></div>';
-    html+='<div class="service-forecast service-forecast-current'+(due?' is-due':'')+'"><span>Βάσει τωρινών χιλιομέτρων</span><strong>'+(due?'Άμεσα':dynamic?esc(dateLabel(dynamic.date)):'—')+'</strong><small>'+(due?'Έφτασες ή ξεπέρασες το όριο.':dynamic?esc(rateLabel(dynamic.dailyKm)+' · μέτρηση '+fmtDate(dynamic.lastReading)):cur<lk&&cur>0?'Ενημέρωσε τα τωρινά χλμ.':'Χρειάζονται μετρήσεις με τουλάχιστον 7 ημέρες διαφορά από προηγούμενη μέτρηση ή service και έγκυρος ρυθμός οδήγησης.')+'</small></div></div>';
-    if(dynamic&&dynamic.date.getTime()<mileageDay())html+='<div class="service-eta-note">Η πρόβλεψη βασίζεται σε παλαιότερη μέτρηση. Ενημέρωσε τα χλμ. για νέα εκτίμηση.</div>';
+    html+='<div class="service-forecast service-forecast-current'+(due||annualDue?' is-due':'')+'"><span>Βάσει τωρινών χιλιομέτρων</span><strong>'+(due?'Άμεσα':dynamic?esc(dateLabel(dynamic.date)):'—')+'</strong><small>'+(due?'Έφτασες ή ξεπέρασες το όριο χιλιομέτρων.':dynamic?.annualLimit?(annualDue?'Έφτασε ή πέρασε το ετήσιο όριο · χρειάζεται service.':'Ετήσιο όριο · 1 χρόνος από το τελευταίο service'+(mileageEstimate?' · '+esc(rateLabel(mileageEstimate.dailyKm)):'')):dynamic?esc(rateLabel(dynamic.dailyKm)+' · μέτρηση '+fmtDate(dynamic.lastReading)):cur<lk&&cur>0?'Ενημέρωσε τα τωρινά χλμ.':'Χρειάζονται μετρήσεις με τουλάχιστον 7 ημέρες διαφορά από προηγούμενη μέτρηση ή service και έγκυρος ρυθμός οδήγησης.')+'</small></div></div>';
+    if(dynamic&&!dynamic.annualLimit&&dynamic.date.getTime()<mileageDay())html+='<div class="service-eta-note">Η πρόβλεψη βασίζεται σε παλαιότερη μέτρηση. Ενημέρωσε τα χλμ. για νέα εκτίμηση.</div>';
     html+='<div class="small service-last">Τελευταίο service: '+fmtKm(lk)+', στις '+fmtDate(last.date)+'</div>';
   }
   // Keep the actual input nodes alive across background sync and refreshes.
