@@ -214,44 +214,22 @@ nav button.on{color:var(--accent);font-weight:600}
   .account-gate .account-created code{display:block;overflow-wrap:anywhere;margin:10px 0}
   @media(max-width:380px){.account-gate .account-card{padding:22px 19px}}
 
-  /* Login-only color treatment. Scoped to avoid changing the main app. */
-  body.account-locked {background:#091323;color-scheme:dark}
-  body.account-locked .account-gate {
-    display:grid;grid-template-columns:minmax(0,420px);align-content:center;
-    align-items:stretch;justify-items:stretch;gap:12px;
-    background:
-      radial-gradient(ellipse at 12% 12%,#253f7540,transparent 58%),
-      linear-gradient(150deg,#0a1325,#11162a 52%,#0a1c29);
+  body.account-locked{background:#0c1524;color-scheme:dark}
+  body.account-locked .account-gate{background:#0c1524}
+  .account-gate .account-card{
+    width:min(100%,390px);padding:28px;border-radius:20px;
+    border:1px solid #29394f;background:#142033;color:#edf4ff;
+    box-shadow:0 12px 36px #0002
   }
-  .account-cover {
-    min-height:clamp(140px,29vh,235px);border:1px solid #344b67;border-radius:20px;
-    background:#385e87 url("/garage-cover.webp") center 56%/cover no-repeat;
-    background-blend-mode:luminosity;
+  .account-gate .account-identity{margin-bottom:22px}
+  .account-gate .account-brand{font-size:1.45rem;font-weight:740;letter-spacing:-.035em;color:#f3f7ff}
+  .account-gate #accountMessage:empty{display:none}
+  .account-gate #accountLoginForm #accountLoginBtn{background:#84ceff;border:0;min-height:49px}
+  .account-gate #accountLoginForm label[for="accountUsername"],
+  .account-gate #accountLoginForm label[for="accountPassword"]{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
   }
-  .account-gate .account-card {
-    position:relative;width:100%;padding:clamp(22px,5vw,36px);
-    border:1px solid #344b67;border-radius:20px;color:#edf8ff;background:#192940;
-    box-shadow:0 12px 32px #060e1e55;
-  }
-  @media(min-width:850px) {
-    body.account-locked .account-gate {
-      grid-template-columns:minmax(0,620px) minmax(0,430px);gap:15px;
-      padding-inline:28px;
-    }
-    .account-cover {min-height:560px;background-position:54% center}
-    .account-gate .account-card {display:flex;flex-direction:column;justify-content:center}
-  }
-  .account-gate .account-identity{margin:0 0 29px}
-  .account-gate .account-logo{
-    display:block;flex:0 0 45px;width:45px;height:45px;
-    max-width:45px;max-height:45px;border-radius:14px;
-    border:1px solid #516e8b;
-    background:#294764;
-    object-fit:cover
-  }
-  .account-gate .account-brand{
-    color:#e8f4ff;font-size:1.04rem;font-weight:770;letter-spacing:-.02em
-  }
+  .account-gate #accountLoginForm #accountPassword{margin-top:12px}
   .account-gate .account-options-trigger{
     width:43px;height:43px;min-width:43px;min-height:43px;
     color:#a8defa;border:1px solid #4a627e;
@@ -372,11 +350,9 @@ nav button.on{color:var(--accent);font-weight:600}
 </head>
 <body class="account-locked">
 <section id="accountGate" class="account-gate" aria-label="Πρόσβαση λογαριασμού">
-  <div class="account-cover" aria-hidden="true"></div>
   <div class="account-card">
     <div class="account-identity">
       <div class="account-lockup">
-        <img src="/app-icon-192.png" alt="" class="account-logo" width="42" height="42">
         <span class="account-brand">Car History</span>
       </div>
       <button id="accountOpenRegister" class="account-options-trigger" type="button"
@@ -391,7 +367,6 @@ nav button.on{color:var(--accent);font-weight:600}
       </button>
     </div>
     <div id="accountLoginPanel" class="account-panel">
-      <h1>Καλώς ήρθες</h1>
       <div id="accountSessionRetry" hidden>
         <p class="account-safety-note">Η αποθηκευμένη σύνδεσή σου δεν έχει χαθεί.</p>
         <button type="button" id="accountRetrySession" class="account-primary">Επανάληψη σύνδεσης</button>
@@ -792,7 +767,7 @@ nav button.on{color:var(--accent);font-weight:600}
       <div><span>ΤΟ ΟΧΗΜΑ ΜΟΥ</span><h2 id="aiProfileTitle">Στοιχεία αυτοκινήτου</h2><p>Τα στοιχεία του οχήματός σου αποθηκεύονται στον λογαριασμό σου και συγχρονίζονται μαζί με το ιστορικό.</p></div>
       <button id="aiProfileClose" type="button" class="ai-dialog-x" aria-label="Κλείσιμο">×</button>
     </div>
-    <div class="garage-editor"><div class="garage-preview"><img id="garagePreview" src="/garage-car.svg" alt="Προεπισκόπηση εικονιδίου αυτοκινήτου" width="160" height="105"></div><div class="garage-editor-controls"><label for="garagePhoto">Εικόνα αυτοκινήτου (προαιρετικά)</label><input id="garagePhoto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif"><label class="garage-cutout"><input id="garageCutout" type="checkbox" checked> Αφαίρεση μονόχρωμου φόντου</label><button id="garageRemove" type="button">Αυτόματο εικονίδιο</button><button id="garageOutlineOpen" type="button" hidden>✂ Περίγραμμα αυτοκινήτου</button><small id="garagePhotoStatus" role="status"></small><small>Η μικρή εικόνα συγχρονίζεται στον λογαριασμό σου. Για σύνθετο φόντο, επίλεξε «Περίγραμμα αυτοκινήτου».</small></div><div class="garage-outline" id="garageOutline" hidden><p>Πάτησε διαδοχικά γύρω από το περίγραμμα του αυτοκινήτου. Θα κρατηθεί μόνο το εσωτερικό της επιλογής.</p><canvas id="garageOutlineCanvas" aria-label="Φωτογραφία για επιλογή περιγράμματος"></canvas><div class="garage-outline-actions"><button type="button" id="garageOutlineUndo">Αναίρεση</button><button type="button" id="garageOutlineCancel">Άκυρο</button><button type="button" id="garageOutlineApply" disabled>Κράτησε το αυτοκίνητο</button></div></div></div>
+    <div class="garage-editor"><div class="garage-preview"><img id="garagePreview" src="/garage-car.svg" alt="Προεπισκόπηση εικονιδίου αυτοκινήτου" width="160" height="105"></div><div class="garage-editor-controls"><label for="garagePhoto">Εικόνα αυτοκινήτου (προαιρετικά)</label><input id="garagePhoto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/avif"><label class="garage-cutout"><input id="garageCutout" type="checkbox" checked> Αυτόματη αφαίρεση φόντου</label><button id="garageRemove" type="button">Αυτόματο εικονίδιο</button><button id="garageOutlineOpen" type="button" hidden>Διόρθωση περιγράμματος</button><small id="garagePhotoStatus" role="status"></small><small>Για καλύτερο αποτέλεσμα προτίμησε διάφανο ή απλό φόντο.</small></div><div class="garage-outline" id="garageOutline" hidden><p>Πάτησε διαδοχικά γύρω από το περίγραμμα του αυτοκινήτου. Θα κρατηθεί μόνο το εσωτερικό της επιλογής.</p><canvas id="garageOutlineCanvas" aria-label="Φωτογραφία για επιλογή περιγράμματος"></canvas><div class="garage-outline-actions"><button type="button" id="garageOutlineUndo">Αναίρεση</button><button type="button" id="garageOutlineCancel">Άκυρο</button><button type="button" id="garageOutlineApply" disabled>Κράτησε το αυτοκίνητο</button></div></div></div>
     <div class="ai-profile-grid">
       <label>Μάρκα<input id="aiCarMake" name="make" type="text" autocomplete="off" maxlength="70" placeholder="π.χ. Ford"></label>
       <label>Μοντέλο<input id="aiCarModel" name="model" type="text" autocomplete="off" maxlength="70" placeholder="π.χ. Focus"></label>

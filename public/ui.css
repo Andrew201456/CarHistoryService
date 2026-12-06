@@ -1883,3 +1883,11 @@ body:not(.account-locked) nav.app-nav button:focus-visible{outline-offset:-2px}
   body:not(.account-locked) .overview-card {grid-template-columns:1fr;grid-template-areas:"label" "value" "sub"}
   body:not(.account-locked) .overview-glyph {display:none}
 }
+
+/* Follow the image alpha in both the editor and dashboard, even after sync. */
+body:not(.account-locked) .garage-hero[data-photo="cutout"] img,
+.garage-preview[data-photo="cutout"] img{
+ filter:drop-shadow(0 -1px 0 #e1f4ffad) drop-shadow(0 1px 0 #e1f4ffad)
+        drop-shadow(1px 0 0 #e1f4ff99) drop-shadow(-1px 0 0 #e1f4ff99)
+        drop-shadow(0 4px 5px #07142580);
+}

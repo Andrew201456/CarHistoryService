@@ -39,19 +39,57 @@ function commit(){
  if(changed){if(validAvatar(draft))settings.vehicleAvatar=draft;else delete settings.vehicleAvatar;}
  return true;
 }
-// Only remove uniform, edge-connected pixels. Never treat a complex scene as a guaranteed cutout.
+// Estimate a smooth background from small corner patches. Only erase
+// matching pixels connected to the border. Leave busy scenes untouched.
 function stripBackground(data,w,h){
- const d=data.data, corners=[0,w-1,(h-1)*w,w*h-1].map(i=>Array.from(d.subarray(i*4,i*4+4)));
- if(corners.some(c=>c[3]<240))return false;
- const color=corners[0],distance=(r,g,b)=>Math.hypot(r-color[0],g-color[1],b-color[2]);
- if(corners.some(c=>distance(c[0],c[1],c[2])>30))return false;
- const seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;
- function add(i){if(seen[i])return;seen[i]=1;const j=i*4;if(d[j+3]&&distance(d[j],d[j+1],d[j+2])<=35)queue[tail++]=i;}
- for(let x=0;x<w;x++){add(x);add((h-1)*w+x);}
- for(let y=0;y<h;y++){add(y*w);add(y*w+w-1);}
- while(head<tail){const i=queue[head++],x=i%w,y=Math.floor(i/w);if(x>0)add(i-1);if(x<w-1)add(i+1);if(y>0)add(i-w);if(y<h-1)add(i+w);}
- if(tail<Math.max(4,w*h*.01)||tail>w*h*.9)return false;
- for(let i=0;i<tail;i++)d[queue[i]*4+3]=0;
+ const d=data.data,n=w*h;
+ if(w<4||h<4)return false;
+ const size=Math.max(1,Math.min(12,Math.round(Math.min(w,h)*.035)));
+ function corner(x,y){
+  const channels=[[],[],[],[]];
+  for(let dy=0;dy<size;dy++)for(let dx=0;dx<size;dx++){
+   const j=((y+dy)*w+x+dx)*4;
+   for(let k=0;k<4;k++)channels[k].push(d[j+k]);
+  }
+  return channels.map(v=>v.sort((a,b)=>a-b)[v.length>>1]);
+ }
+ const corners=[corner(0,0),corner(w-size,0),corner(0,h-size),corner(w-size,h-size)];
+ if(corners.some(c=>c[3]<245))return false;
+ for(let k=0;k<3;k++){
+  const values=corners.map(c=>c[k]);
+  if(Math.max(...values)-Math.min(...values)>105)return false;
+ }
+ const [tl,tr,bl,br]=corners,seen=new Uint8Array(n),queue=new Int32Array(n);
+ let head=0,tail=0;
+ function add(i){
+  if(seen[i])return;
+  seen[i]=1;
+  const x=(i%w)/(w-1),y=Math.floor(i/w)/(h-1),j=i*4;
+  let distance=0;
+  for(let k=0;k<3;k++){
+   const bg=(1-y)*(tl[k]*(1-x)+tr[k]*x)+y*(bl[k]*(1-x)+br[k]*x);
+   distance+=(d[j+k]-bg)**2;
+  }
+  if(distance<=34**2)queue[tail++]=i;
+ }
+ for(let x=0;x<w;x++){add(x);add(n-w+x);}
+ for(let y=1;y<h-1;y++){add(y*w);add(y*w+w-1);}
+ if(tail<.75*(2*w+2*h-4))return false;
+ while(head<tail){
+  const i=queue[head++],x=i%w;
+  if(x)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<n-w)add(i+w);
+ }
+ if(tail<n*.025||tail>n*.99)return false;
+ // Feather just the silhouette by one pixel, preserving interior detail.
+ for(let i=0;i<tail;i++)seen[queue[i]]=2;
+ for(let i=0;i<n;i++){
+  const j=i*4+3;
+  if(seen[i]===2){d[j]=0;continue;}
+  const x=i%w;
+  const edges=Number(x>0&&seen[i-1]===2)+Number(x<w-1&&seen[i+1]===2)+
+    Number(i>=w&&seen[i-w]===2)+Number(i<n-w&&seen[i+w]===2);
+  if(edges)d[j]=Math.round(d[j]*Math.max(.16,1-.26*edges));
+ }
  return true;
 }
 async function convert(imageFile,removeBackground){
@@ -73,7 +111,7 @@ async function convert(imageFile,removeBackground){
    const scale=Math.min(1,size/Math.max(w,h));out.width=Math.max(1,Math.round(w*scale));out.height=Math.max(1,Math.round(h*scale));
    out.getContext("2d").drawImage(canvas,minX,minY,w,h,0,0,out.width,out.height);
    const v=out.toDataURL("image/webp",.75);
-   if(validAvatar(v))return {value:v,removed};
+   if(validAvatar(v))return {value:v,removed,transparent:pixels.data.some((v,i)=>i%4===3&&v<32)};
   }
   throw Error("Η εικόνα είναι πολύ μεγάλη. Δοκίμασε άλλη φωτογραφία.");
  }finally{URL.revokeObjectURL(url);}
@@ -85,7 +123,7 @@ async function process(){
   const result=await convert(file,cutout.checked);
   if(ticket!==serial||!dialog.open||scope!==window.CarHistoryAccountScope||!accountIsCurrent())return;
   draft=result.value;changed=true;refreshPreview();outlineAvailable();
-  status(result.removed?"Αφαιρέθηκε το μονόχρωμο φόντο. Έλεγξε την προεπισκόπηση.":cutout.checked?"Για σύνθετο φόντο πάτησε «Περίγραμμα αυτοκινήτου» και κράτησε μόνο το όχημα.":"Η εικόνα είναι έτοιμη.");
+  status(result.transparent?"Το εικονίδιο είναι έτοιμο. Έλεγξε το περίγραμμα πριν την αποθήκευση.":cutout.checked?"Το φόντο διατηρήθηκε. Πάτησε «Διόρθωση περιγράμματος» για χειροκίνητη αποκοπή.":"Η εικόνα είναι έτοιμη.");
  }catch(e){if(ticket===serial){status(e.message||"Η φωτογραφία δεν διαβάστηκε. Δοκίμασε JPG ή PNG.");}}
  finally{if(ticket===serial)setBusy(false);}
 }
@@ -148,17 +186,23 @@ outlineApply?.addEventListener("click",()=>{
   draft=encoded;changed=true;hideOutline();setBusy(false);refreshPreview();outlineAvailable();status("Το περίγραμμα είναι έτοιμο. Πάτησε Αποθήκευση.");
  }catch(e){status(e.message||"Η επιλογή δεν ολοκληρώθηκε.");}
 });
-$("garageCar").addEventListener("load",()=>{
- const img=$("garageCar"),hero=$("garageHero");
- try{
-  if(!validAvatar(img.getAttribute("src"))){delete hero.dataset.photo;return;}
-  const c=document.createElement("canvas");c.width=24;c.height=24;
-  const ctx=c.getContext("2d");ctx.drawImage(img,0,0,24,24);
-  const pixels=ctx.getImageData(0,0,24,24).data;let transparent=0;
-  for(let i=3;i<pixels.length;i+=4)if(pixels[i]<32)transparent++;
-  hero.dataset.photo=transparent>30?"cutout":"rect";
- }catch{hero.dataset.photo="rect";}
-});
+for(const img of [$("garageCar"),preview]){
+ const frame=img.parentElement;
+ function classify(){
+  delete frame.dataset.photo;
+  if(!validAvatar(img.getAttribute("src")))return;
+  try{
+   const c=document.createElement("canvas");c.width=c.height=32;
+   const ctx=c.getContext("2d");ctx.drawImage(img,0,0,32,32);
+   const pixels=ctx.getImageData(0,0,32,32).data;
+   let clear=0;
+   for(let i=3;i<pixels.length;i+=4)if(pixels[i]<64)clear++;
+   frame.dataset.photo=clear>16?"cutout":"rect";
+  }catch{frame.dataset.photo="rect";}
+ }
+ img.addEventListener("load",classify);
+ if(img.complete&&img.naturalWidth)classify();
+}
 $("garageCar").addEventListener("error",()=>{if($("garageCar").getAttribute("src")!==FALLBACK)setImage($("garageCar"),FALLBACK);});
 preview.addEventListener("error",()=>{if(preview.getAttribute("src")!==FALLBACK)setImage(preview,FALLBACK);});
 window.CarGarage={render,open,commit,automatic,validAvatar};
