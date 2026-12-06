@@ -197,6 +197,7 @@ async function adminOverview(req,env){
       return jsonNoStore({error:"Λάθος κωδικός."},401);
     const action=new URL(req.url).pathname;
     if(action==="/api/admin/create")return await adminCreateAccount(env,payload);
+    if(action==="/api/admin/password")return await adminResetPassword(env,payload);
     if(action==="/api/admin/delete")return await adminDeleteAccount(env,payload);
     const response=await auditStub(env).fetch("https://car-data.internal/admin-audit/read");
     if(!response.ok)throw Error("audit unavailable");
@@ -256,6 +257,22 @@ async function adminCreateAccount(env,payload){
   const desc=await identityFetch(registry,"describe",{});
   const row=desc.ok?await desc.json():{};
   return jsonNoStore({ok:true,account:{username,createdAt:indexDate(row.createdAt),lastLoginAt:null,passwordUpdatedAt:indexDate(row.passwordUpdatedAt)}},201);
+}
+async function adminResetPassword(env,payload){
+  const username=cleanUsername(payload.username),newPassword=payload.newPassword;
+  if(!validUser(username)||!validPassword(newPassword))
+    return jsonNoStore({error:"Έλεγξε το όνομα χρήστη και τον νέο κωδικό (4–128 χαρακτήρες)."},400);
+  const changed=await identityFetch(identityStub(env,username),"admin-reset",{username,newPassword});
+  if(!changed.ok)return jsonNoStore({error:changed.status===409?
+    "Ο λογαριασμός άλλαξε. Κάνε ανανέωση και δοκίμασε ξανά.":"Δεν βρέθηκε ενεργός λογαριασμός."},changed.status);
+  const {scope,passwordUpdatedAt}=await changed.json();
+  let revoked=false;
+  try{
+    revoked=(await accountScopeStub(env,scope).fetch("https://car-data.internal/sessions-revoke",{method:"POST"})).ok;
+  }catch{}
+  await indexAccount(env,username,{expectedScope:scope});
+  return jsonNoStore({ok:true,passwordUpdatedAt,warning:revoked?null:
+    "Ο κωδικός άλλαξε, αλλά δεν επιβεβαιώθηκε η αποσύνδεση των συσκευών. Επανάλαβε την αλλαγή."});
 }
 async function adminDeleteAccount(env,payload){
   const username=cleanUsername(payload.username);
@@ -498,7 +515,7 @@ async function getLegacyData(env){
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if(["/api/admin/overview","/api/admin/create","/api/admin/delete"].includes(url.pathname))return req.method==="POST"?adminOverview(req,env):jsonNoStore({error:"Μη επιτρεπτή μέθοδος."},405);
+    if(["/api/admin/overview","/api/admin/create","/api/admin/delete","/api/admin/password"].includes(url.pathname))return req.method==="POST"?adminOverview(req,env):jsonNoStore({error:"Μη επιτρεπτή μέθοδος."},405);
 
     // Every account uses a separate SQLite Durable Object. A code for another
     // account CANNOT select, read or write this account's data.
@@ -1009,20 +1026,27 @@ export class CarServiceStore {
         if(!safeEqual(candidate,identity.verifier))return json({error:"invalid login"},401);
         return json({scope:identity.scope});
       }
-      if(action==="change"){
-        if(!identity)return json({error:"not found"},404);
-        if(!validPassword(input.currentPassword)||!validPassword(input.newPassword)||
-          !safeEqual(identity.scope,String(input.scope||"")))
-          return json({error:"invalid change"},401);
-        const old=await passwordVerifier(input.currentPassword,identity.salt);
-        if(!safeEqual(old,identity.verifier))return json({error:"invalid login"},401);
+      if(action==="change"||action==="admin-reset"){
+        if(!identity)return json({},404);
+        if(!validPassword(input.newPassword))return json({},400);
+        if(action==="admin-reset"){
+          if(identity.username!==input.username||!/^[a-f0-9]{64}$/.test(identity.scope||"")||
+             (LEGACY_USER_SCOPES.has(input.username)&&LEGACY_USER_SCOPES.get(input.username)!==identity.scope))
+            return json({},409);
+        }else{
+          if(!validPassword(input.currentPassword)||!safeEqual(identity.scope,String(input.scope||"")))
+            return json({error:"invalid change"},401);
+          const old=await passwordVerifier(input.currentPassword,identity.salt);
+          if(!safeEqual(old,identity.verifier))return json({error:"invalid login"},401);
+        }
+        const passwordUpdatedAt=new Date().toISOString();
         const salt=passwordSalt(),verifier=await passwordVerifier(input.newPassword,salt);
         const updated=await this.state.storage.transaction(async tx=>{
           const latest=await tx.get("identity");
           if(!latest||latest.deletedAt||latest.verifier!==identity.verifier)return false;
-          await tx.put("identity",{...latest,salt,verifier,passwordUpdatedAt:new Date().toISOString()});return true;
+          await tx.put("identity",{...latest,salt,verifier,passwordUpdatedAt});return true;
         });
-        return json({ok:updated},updated?200:409);
+        return updated?json({ok:true,scope:identity.scope,passwordUpdatedAt}):json({ok:false},409);
       }
       return json({error:"not found"},404);
     }
