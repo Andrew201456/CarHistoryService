@@ -132,7 +132,6 @@
       {key:"registration",name:"Άδεια κυκλοφορίας",icon:"🚘"},
       {key:"license",name:"Δίπλωμα οδήγησης",icon:"🪪"},
       {key:"roadside",name:"Οδική βοήθεια",icon:"🚨"},
-      {key:"receipt",name:"Τιμολόγιο / απόδειξη",icon:"🧾"},
       {key:"other",name:"Άλλο έγγραφο",icon:"📁"}
     ];
     let urgent=0,configured=0;

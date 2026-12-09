@@ -1853,8 +1853,8 @@ body:not(.account-locked) nav.app-nav button:focus-visible{outline-offset:-2px}
   body:not(.account-locked) nav.app-nav button.on {background:var(--soft)}
   body:not(.account-locked) #v-list.on {
     grid-template-columns:minmax(0,1fr) minmax(300px,.61fr);
-    grid-template-areas:"top top" "vehicle vehicle" "deadlines deadlines" "history service" "history overview" "history tools" "history .";
-    grid-template-rows:auto auto auto auto auto auto 1fr;
+    grid-template-areas:"top top" "vehicle vehicle" "history service" "history tools" "history .";
+    grid-template-rows:auto auto auto auto 1fr;
     column-gap:22px;row-gap:16px;align-items:start;
   }
   .dashboard-top {grid-area:top}
@@ -1863,9 +1863,7 @@ body:not(.account-locked) nav.app-nav button:focus-visible{outline-offset:-2px}
   .dashboard-name-desktop {display:block;font-size:1.15rem;letter-spacing:-.02em}
   .home-header {grid-area:vehicle}
   .dashboard-service {grid-area:service}
-  #dueSummary {grid-area:deadlines}
-  .dashboard-overview {grid-area:overview}
-  #dueSummary .due-cards {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #dueSummary .due-cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .dashboard-history {grid-area:history}
   .dashboard-tools {grid-area:tools}
   body:not(.account-locked) .home-header {min-height:239px}
@@ -1907,6 +1905,3 @@ body:not(.account-locked) button.quick-document-chip{
   color:var(--ink);font-size:.77rem;font-weight:720;line-height:1.35;
 }
 .quick-document-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(min-width:1250px){
-  #dueSummary .due-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
