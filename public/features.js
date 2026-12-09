@@ -126,6 +126,15 @@
   }
   function renderDueSummary(){
     const cards=[];
+    // Quick access uses the authenticated wallet's existing latest-document viewer.
+    // No empty tiles or duplicate copies for optional document categories.
+    const quickDocuments=[
+      {key:"registration",name:"Άδεια κυκλοφορίας",icon:"🚘"},
+      {key:"license",name:"Δίπλωμα οδήγησης",icon:"🪪"},
+      {key:"roadside",name:"Οδική βοήθεια",icon:"🚨"},
+      {key:"receipt",name:"Τιμολόγιο / απόδειξη",icon:"🧾"},
+      {key:"other",name:"Άλλο έγγραφο",icon:"📁"}
+    ];
     let urgent=0,configured=0;
     for(const kind of obligationKinds){
       const info=dateInfo(settings[kind.field]);
@@ -150,6 +159,13 @@
         '</small><button type="button" class="due-document-button" data-document-kind="'+kind.key+'">'+
         (hasDocument?"📄 Άνοιγμα εγγράφου":"＋ Προσθήκη εγγράφου")+'</button></div>');
     }
+    const quickCards=quickDocuments.filter(kind=>window.CarHistoryDocuments?.hasKind(kind.key))
+      .map(kind=>'<button type="button" class="due-chip quick-document-chip ok" data-document-kind="'+kind.key+
+        '" aria-label="Άνοιγμα: '+esc(kind.name)+'"><span class="due-chip-top">'+
+        '<span class="due-icon" aria-hidden="true">'+kind.icon+'</span><span>'+esc(kind.name)+'</span></span>'+
+        '<span class="quick-document-action">📄 Άνοιγμα εγγράφου</span></button>');
+    // Put the identity/vehicle papers first for immediate access during a check.
+    cards.unshift(...quickCards);
     const tires=isKindVisible("tires")?latestTires():null;
     if(tires){
       const dueKm=int(tires.km)+int(tires.tireLifeKm);
@@ -181,7 +197,7 @@
         '<button type="button" data-due-settings>Προσθήκη ημερομηνιών</button></div>';
       return;
     }
-    target.innerHTML='<div class="due-summary-heading"><strong>ΠΡΟΘΕΣΜΙΕΣ &amp; ΕΛΑΣΤΙΚΑ</strong>'+
+    target.innerHTML='<div class="due-summary-heading"><strong>ΕΓΓΡΑΦΑ, ΠΡΟΘΕΣΜΙΕΣ &amp; ΕΛΑΣΤΙΚΑ</strong>'+
       '<button type="button" data-due-settings aria-label="Επεξεργασία ημερομηνιών">Ημερομηνίες ⚙</button></div>'+
       '<div class="due-cards">'+cards.join("")+'</div>';
   }
